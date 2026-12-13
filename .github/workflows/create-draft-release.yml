@@ -1,0 +1,97 @@
+name: Create or Update Draft Release
+
+on:
+  push:
+    branches:
+    - main
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version of the release to cut (e.g. 1.2.3)'
+        required: false
+
+concurrency: release
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit Tests
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Setup Go
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: go.mod
+
+    - name: Run Unit Tests
+      run: go test ./...
+
+  release:
+    name: Release
+    runs-on: ubuntu-24.04
+    needs: unit
+    permissions:
+      contents: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+
+    - name: Setup Go
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: go.mod
+
+    - name: Reset Draft Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release list --json tagName,isDraft \
+          --jq '.[] | select(.isDraft) | .tagName' |
+          while read -r tag; do
+            gh release delete "${tag}" --yes --cleanup-tag
+          done
+
+    - name: Calculate Version
+      id: version
+      env:
+        INPUT_VERSION: ${{ github.event.inputs.version }}
+      run: |
+        version="${INPUT_VERSION#v}"
+        if [[ -z "${version}" ]]; then
+          latest="$(git tag --list 'v*' --sort=-v:refname | head -n 1)"
+          if [[ -z "${latest}" ]]; then
+            version="0.1.0"
+          else
+            IFS=. read -r major minor patch <<< "${latest#v}"
+            version="${major}.${minor}.$((patch + 1))"
+          fi
+        fi
+        echo "version=${version}" >> "${GITHUB_OUTPUT}"
+        echo "tag=v${version}" >> "${GITHUB_OUTPUT}"
+
+    - name: Package
+      env:
+        TAG: ${{ steps.version.outputs.version }}
+      run: ./scripts/package.sh --version "${TAG}"
+
+    - name: Create Draft Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ steps.version.outputs.tag }}
+        SHA: ${{ github.sha }}
+      run: |
+        gh release create "${TAG}" build/* \
+          --draft \
+          --target "${SHA}" \
+          --title "${TAG}" \
+          --generate-notes
