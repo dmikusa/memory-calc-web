@@ -80,6 +80,24 @@ func countClasses(rawPath string) (countClassesResponse, int) {
 	if path == "" {
 		return countClassesResponse{Error: "enter a folder or JAR path first"}, http.StatusBadRequest
 	}
+	if strings.ContainsRune(path, 0) {
+		return countClassesResponse{Error: fmt.Sprintf("path %q contains an invalid character", path)}, http.StatusBadRequest
+	}
+
+	absPath, err := filepath.Abs(path)
+	if err != nil {
+		return countClassesResponse{Error: fmt.Sprintf("unable to resolve %q: %s", path, err)}, http.StatusBadRequest
+	}
+	path = filepath.Clean(absPath)
+
+	// Normalize to an absolute path rooted on a volume. The local UI
+	// intentionally lets the user choose any folder or JAR; this guard only
+	// rejects malformed paths and ensures the server works with a canonical
+	// absolute path.
+	root := filepath.VolumeName(path) + string(filepath.Separator)
+	if !strings.HasPrefix(path, root) {
+		return countClassesResponse{Error: fmt.Sprintf("path %q is not a valid absolute path", rawPath)}, http.StatusBadRequest
+	}
 
 	info, err := os.Stat(path)
 	if err != nil {

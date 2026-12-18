@@ -103,6 +103,33 @@ func TestCountClassesErrors(t *testing.T) {
 			t.Error("expected an error message")
 		}
 	})
+
+	t.Run("invalid character", func(t *testing.T) {
+		resp, status := countClasses("bad\x00path")
+		if status != http.StatusBadRequest {
+			t.Fatalf("status = %d, want %d", status, http.StatusBadRequest)
+		}
+		if resp.Error == "" {
+			t.Error("expected an error message")
+		}
+	})
+}
+
+func TestCountClassesRelativePath(t *testing.T) {
+	dir := t.TempDir()
+	writeTestFile(t, filepath.Join(dir, "alpha.class"))
+	t.Chdir(dir)
+
+	resp, status := countClasses(".")
+	if status != http.StatusOK {
+		t.Fatalf("status = %d, want %d (error: %s)", status, http.StatusOK, resp.Error)
+	}
+	if got, want := resp.Count, 1; got != want {
+		t.Errorf("count = %d, want %d", got, want)
+	}
+	if got, want := resp.Kind, "directory"; got != want {
+		t.Errorf("kind = %q, want %q", got, want)
+	}
 }
 
 func writeTestFile(t *testing.T, path string) {

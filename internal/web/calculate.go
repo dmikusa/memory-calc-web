@@ -452,11 +452,11 @@ func deriveLoadedClassCount(cc classCounts) (int, string, error) {
 
 	if adj := strings.TrimSpace(cc.Adjustment); adj != "" {
 		if strings.HasSuffix(adj, "%") {
-			v, err := strconv.ParseUint(strings.TrimSuffix(adj, "%"), 10, 32)
-			if err != nil {
+			v, err := strconv.Atoi(strings.TrimSuffix(adj, "%"))
+			if err != nil || v < 0 {
 				return 0, "", fmt.Errorf("invalid class adjustment %q: use a percentage like 110%% or a whole number", cc.Adjustment)
 			}
-			adjustmentFactor = int(v)
+			adjustmentFactor = v
 		} else {
 			v, err := strconv.Atoi(adj)
 			if err != nil {

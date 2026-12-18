@@ -168,6 +168,19 @@ func TestCalculateErrors(t *testing.T) {
 			t.Errorf("error = %q, want class adjustment message", resp.Error)
 		}
 	})
+
+	t.Run("negative percentage class adjustment", func(t *testing.T) {
+		resp, status := calculate(request{
+			MemoryLimit: "1G",
+			ClassCounts: classCounts{JVM: 1000, Adjustment: "-10%"},
+		})
+		if status != http.StatusBadRequest {
+			t.Fatalf("status = %d, want %d", status, http.StatusBadRequest)
+		}
+		if !strings.Contains(resp.Error, "invalid class adjustment") {
+			t.Errorf("error = %q, want class adjustment message", resp.Error)
+		}
+	})
 }
 
 func TestCalculateClassAdjustment(t *testing.T) {
