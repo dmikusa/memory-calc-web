@@ -84,6 +84,11 @@ jobs:
         TAG: ${{ steps.version.outputs.version }}
       run: ./scripts/package.sh --version "${TAG}"
 
+    - name: Generate Homebrew formula
+      env:
+        TAG: ${{ steps.version.outputs.version }}
+      run: ./scripts/generate-homebrew-formula.sh --version "${TAG}"
+
     - name: Create Draft Release
       env:
         GH_TOKEN: ${{ github.token }}
