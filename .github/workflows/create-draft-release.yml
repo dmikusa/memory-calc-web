@@ -58,7 +58,8 @@ jobs:
         gh release list --json tagName,isDraft \
           --jq '.[] | select(.isDraft) | .tagName' |
           while read -r tag; do
-            gh release delete "${tag}" --yes --cleanup-tag
+            # Draft releases do not have a tag ref yet, so --cleanup-tag fails.
+            gh release delete "${tag}" --yes
           done
 
     - name: Calculate Version
