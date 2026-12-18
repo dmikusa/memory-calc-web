@@ -134,3 +134,19 @@ adjustment × (jvm + app + agent + static) × 0.35
   duplicate value for them.
 - Generated options follow the buildpack's ordering: direct memory, heap,
   metaspace, code cache, stack, then any Java 25+ compact object header flag.
+
+## Releasing
+
+Releases are built as draft GitHub releases on every push to `main`.
+
+1. Push to `main`, or run **Actions → Create or Update Draft Release** with a
+   `version` input to choose an explicit version. The workflow runs the tests,
+   deletes any existing draft, determines the version (the input, or the next
+   patch after the latest `v*` tag), builds the release archives with
+   `scripts/package.sh`, generates `memory-calc-web.rb` with
+   `scripts/generate-homebrew-formula.sh`, and creates draft `v<version>`.
+2. Review and publish the draft. Publishing runs **Publish Homebrew formula**,
+   which commits `memory-calc-web.rb` to `dmikusa/homebrew-tap`.
+
+The generated formula covers macOS and Linux on amd64/arm64. Homebrew publishing
+requires the `HOMEBREW_TAP_TOKEN` repository secret.
