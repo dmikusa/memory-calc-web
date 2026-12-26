@@ -14,6 +14,8 @@ github.com/paketo-buildpacks/jvm-vendors v1.2.0 h1:+28GCzPHj1ToWBLZmPp95cHg8DKEp
 github.com/paketo-buildpacks/jvm-vendors v1.2.0/go.mod h1:Ly2grgapZaY8eTx4NVReoXmjxeQBsHVj2pSwsWjqR1I=
 github.com/paketo-buildpacks/jvm-vendors v1.3.0 h1:ON4n65Pt7paMVqvqqevGQulyIvVg7jkr8iUkYFu2wVM=
 github.com/paketo-buildpacks/jvm-vendors v1.3.0/go.mod h1:xhyeKthZrCCg+n00RUOGmqFM2qM9uzp0P7kcO+kFzuU=
+github.com/paketo-buildpacks/jvm-vendors v1.3.1 h1:SLeeOFG9Zaf1va9pONFm1EWANspUFQhYvkeJtRbvZXw=
+github.com/paketo-buildpacks/jvm-vendors v1.3.1/go.mod h1:BaOGz7EVNA0P1Ymyl00aE4YefRHnHWDHqjQQY0amWdk=
 github.com/sclevine/spec v1.4.0 h1:z/Q9idDcay5m5irkZ28M7PtQM4aOISzOpj4bUPkDee8=
 github.com/sclevine/spec v1.4.0/go.mod h1:LvpgJaFyvQzRvc1kaDs0bulYwzC70PbiYjC4QnFHkOM=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
