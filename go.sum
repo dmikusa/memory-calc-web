@@ -4,6 +4,8 @@ github.com/mattn/go-shellwords v1.0.16 h1:RRxAaRzU1YbzOSCj9NJqg2/VIbSWv0dnPoD3Ew
 github.com/mattn/go-shellwords v1.0.16/go.mod h1:EZzvwXDESEeg03EKmM+RmDnNOPKG4lLtQsUlTZDWQ8Y=
 github.com/mattn/go-shellwords v1.0.17 h1:aaZ6xZkEejIjJLRx2mo9CMpMas4Zz5u8I9Z57vC/rJY=
 github.com/mattn/go-shellwords v1.0.17/go.mod h1:EZzvwXDESEeg03EKmM+RmDnNOPKG4lLtQsUlTZDWQ8Y=
+github.com/mattn/go-shellwords v1.0.18 h1:IJUAUxQcNu1gC/720PE4UpsdjNmKaz4ZSGHffKgtgmw=
+github.com/mattn/go-shellwords v1.0.18/go.mod h1:EZzvwXDESEeg03EKmM+RmDnNOPKG4lLtQsUlTZDWQ8Y=
 github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
 github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
 github.com/paketo-buildpacks/jvm-vendors v0.3.10 h1:N23sI13rl7mGH3IgRqZ2Sm9blEeD8nTXMJ7otR2QYds=
@@ -18,6 +20,8 @@ github.com/paketo-buildpacks/jvm-vendors v1.3.1 h1:SLeeOFG9Zaf1va9pONFm1EWANspUF
 github.com/paketo-buildpacks/jvm-vendors v1.3.1/go.mod h1:BaOGz7EVNA0P1Ymyl00aE4YefRHnHWDHqjQQY0amWdk=
 github.com/paketo-buildpacks/jvm-vendors v1.4.0 h1:sYq4p2lLX62VpPWvbg4fSAPBsW0PF+wQzAviQ6RoanU=
 github.com/paketo-buildpacks/jvm-vendors v1.4.0/go.mod h1:2S9HZnMuqvdpXnL/M2N35L5tYKfmpIrwUWxY6KXbMsY=
+github.com/paketo-buildpacks/jvm-vendors v1.4.1 h1:n9dE7/tIMjnyAm8878jCoi3Y+WRE53qh4cl/3A9JTe8=
+github.com/paketo-buildpacks/jvm-vendors v1.4.1/go.mod h1:wVEfe65+OV9ko6e5snl+HPnc03LsN5tCsyt9BCinFaA=
 github.com/sclevine/spec v1.4.0 h1:z/Q9idDcay5m5irkZ28M7PtQM4aOISzOpj4bUPkDee8=
 github.com/sclevine/spec v1.4.0/go.mod h1:LvpgJaFyvQzRvc1kaDs0bulYwzC70PbiYjC4QnFHkOM=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
